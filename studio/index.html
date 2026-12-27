@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Practice gift wrapping, measure paper, explore 20 folding techniques and customize your gift.">
+<meta name="theme-color" content="#153d34">
+<title>Wrap Studio — Gift wrapping practice</title><link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#studio" aria-label="Wrap Studio home"><span class="brand-icon"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M8 15L22 7 36 15V32L22 39 8 32Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 15L22 23 36 15M22 23V39M15 11L28 19M29 11L16 19" stroke="currentColor" stroke-width="2" fill="none"/></svg></span><span>wrap<span class="brand-italic">studio</span><small>THE FOLDING WORKSHOP</small></span></a>
+  <nav aria-label="Main navigation"><button class="navtab active" data-page="studio">Studio</button><button class="navtab" data-page="library">Techniques <span class="nav-count">20</span></button><button class="navtab" data-page="style">Colors & tools</button></nav>
+  <button id="schoolBtn" class="iconbutton help" title="Animated gift-wrapping lessons">Wrap school</button><button id="tourBtn" class="iconbutton help" title="Interactive controls walkthrough">Walkthrough</button><button id="helpBtn" class="iconbutton help" title="How to use">? <span>Help</span></button>
+</header>
+<main>
+<section id="studio-page" class="page">
+<div class="workspace-header">
+  <div><div class="eyebrow">PRACTICE WORKSPACE</div><h1>Gift wrapping studio</h1><p>Measure, crease, fold and build confidence before cutting real paper.</p></div>
+  <div class="mode-toggle" aria-label="Practice mode"><button data-mode="guided" class="active">Guided practice</button><button data-mode="free">Free folding</button></div>
+</div>
+<div class="mobile-jumps"><button data-jump-to=".canvas-panel">Fold lab</button><button data-jump-to=".settings-panel">Gift setup</button><button data-jump-to=".guide-panel">Guide</button></div>
+<div id="tourBar" class="tour-bar" hidden><div><strong id="tourTitle"></strong><p id="tourText"></p></div><div class="tour-actions"><button id="tourDemo" class="button outline">Show me</button><button id="tourNext" class="button primary">Next</button><button id="tourClose" class="small-link">Close</button></div></div><div class="workspace">
+  <aside class="panel settings-panel" aria-label="Gift setup">
+    <div class="panel-title"><h2>Gift setup</h2><button class="small-link" id="resetSize">Reset</button></div>
+    <label for="shape">Gift shape</label>
+    <div class="shape-grid" id="shapes">
+      <button data-shape="box" class="shape active"><svg viewBox="0 0 44 34"><path d="M5 12 22 4 39 12 22 20Z M5 12V27L22 34V20 M22 34 39 27V12"/></svg>Box</button>
+      <button data-shape="cube" class="shape"><svg viewBox="0 0 44 34"><path d="M8 10 22 3 36 10 22 17Z M8 10V26L22 33V17 M22 33 36 26V10"/></svg>Cube</button>
+      <button data-shape="book" class="shape"><svg viewBox="0 0 44 34"><path d="M4 18 27 6 40 12 17 24Z M4 18V24L17 30 40 18V12 M17 24V30"/></svg>Book</button>
+      <button data-shape="cylinder" class="shape"><svg viewBox="0 0 44 34"><ellipse cx="22" cy="7" rx="12" ry="5"/><path d="M10 7V26Q22 36 34 26V7"/></svg>Cylinder</button>
+      <button data-shape="bottle" class="shape"><svg viewBox="0 0 44 34"><path d="M17 3H27V11L33 19V31H11V19L17 11Z M17 7H27"/></svg>Bottle</button>
+      <button data-shape="sphere" class="shape"><svg viewBox="0 0 44 34"><circle cx="22" cy="17" r="14"/><ellipse cx="22" cy="17" rx="7" ry="14"/><path d="M8 17Q22 23 36 17"/></svg>Sphere</button>
+      <button data-shape="bag" class="shape"><svg viewBox="0 0 44 34"><path d="M12 9H33L37 31H8Z M17 9V5Q22 0 27 5V9 M12 9 16 31"/></svg>Bag</button>
+    </div>
+    <div class="subhead"><h3>Dimensions</h3><div class="mini-toggle"><button data-unit="in" class="active">in</button><button data-unit="cm">cm</button></div></div>
+    <div id="dimensions" class="dimension-list"></div>
+    <div class="section-rule"></div>
+    <div class="subhead"><h3>Wrapping paper</h3><span class="subtle">Cut size</span></div>
+    <label class="checkline"><input type="checkbox" id="autoPaper" checked> Calculate automatically</label>
+    <div class="two-fields"><label>Length<input type="number" id="paperA" min="1" max="300" step=".5"></label><label>Width<input type="number" id="paperB" min="1" max="300" step=".5"></label></div>
+    <div class="cut-info" id="cutInfo"></div>
+    <details class="roll-details"><summary>Roll width & overlap</summary><div class="two-fields"><label>Roll width<input type="number" min="1" max="300" step="1" id="rollWidth" value="30"></label><label>Overlap<input type="number" min="0" max="20" step=".25" id="overlap" value="1"></label></div><div id="rollInfo" class="muted"></div></details>
+    <div class="section-rule"></div>
+    <div class="subhead"><h3>Paper finish</h3><button class="small-link" id="openStyle">All colors</button></div>
+    <div id="paperSwatches" class="swatches"></div>
+    <label for="paperPattern">Pattern</label><select id="paperPattern"><option value="solid">Solid matte</option><option value="stripe">Fine stripes</option><option value="dot">Polka dots</option><option value="kraft">Kraft fibers</option><option value="grid">Geometric grid</option></select>
+  </aside>
+  <section class="canvas-panel panel" aria-label="Interactive folding workspace">
+    <div class="canvas-head"><div><h2 id="workspaceTitle">Paper workspace</h2><span class="subtle" id="workspaceSub">Grab and drag the paper to fold it, or draw your own crease.</span></div><div class="view-toggle"><button data-view="paper" class="active" aria-label="Flat folding workspace"><svg viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14"/><path d="M3 17 17 3"/></svg> Fold lab</button><button data-view="box"><svg viewBox="0 0 20 20"><path d="m2 6 8-4 8 4-8 4zM2 6v9l8 4V10m0 9 8-4V6"/></svg> 3D box</button></div></div>
+    <div class="canvas-area" id="canvasArea">
+      <canvas id="foldCanvas" aria-label="Interactive paper folding canvas. Grab and drag a corner or edge, or draw a crease."></canvas>
+      <canvas id="boxCanvas" aria-label="Rotatable three-dimensional gift shape preview" hidden></canvas>
+      <div id="orbitPad" aria-label="Orbit camera"><button aria-label="Orbit left" data-turn="-1,0">←</button><button aria-label="Orbit up" data-turn="0,-1">↑</button><button aria-label="Orbit down" data-turn="0,1">↓</button><button aria-label="Orbit right" data-turn="1,0">→</button></div><div class="canvas-corner"><span id="canvasLabel" class="canvas-tag"><span class="dot"></span> GRAB & FOLD</span><span id="layerCount" class="canvas-tag">1 layer</span></div>
+      <div id="dragReadout" class="drag-readout" hidden><strong id="dragAngle">0°</strong><span id="dragDetail">Live fold</span></div><div id="canvasHint" class="canvas-hint">Grab a gold handle to fold; drag the gift to move it.</div>
+      <button class="mini-preview" id="togglePreview" title="Open 3D preview" hidden><canvas id="miniCanvas" aria-hidden="true"></canvas><span>GIFT PREVIEW <b>3D</b></span></button>
+
+    </div>
+    <section id="easy">
+      <div class="easyHead"><strong>Quick folds</strong><button id="openEnds">Practice ends</button><button id="switchMode">Precision tools</button></div>
+      <div id="endControls" hidden>
+        <div id="endGuide" aria-live="polite"></div>
+        <div class="endTabs"><button data-end="0">Right end</button><button data-end="1">Left end</button><button id="endUndo">↶ Undo</button><button id="endRedo">↷ Redo</button></div>
+        <div class="endGrid"><button data-closefold="0"></button><button data-closefold="1"></button><button data-closefold="2"></button><button data-closefold="3"></button><button data-closefold="4"></button><button data-closefold="5"></button></div>
+        <small id="shortEnd" hidden></small><button class="small-link" id="leaveEnds">Undo end folds & return to sheet</button>
+      </div>
+      <div id="easyBody">
+        <div class="easyRow"><select id="easySide" aria-label="Box edge"><option value="near">Near edge</option><option value="far">Far edge</option><option value="left">Left edge</option><option value="right">Right edge</option></select><button id="up">Fold up against edge</button><button id="over">Fold over top</button></div>
+        <div class="easyRow"><select id="endPick" aria-label="Corner position"><option value="1">Corner A</option><option value="-1">Corner B</option></select><button id="cornerScore">Crease corner</button><button id="tuck">Corner tuck</button></div><div class="easyRow"><button id="easyUndo">↶ Undo</button><button id="tourStart">Walk me through it</button><button id="edgeScore">Crease edge</button></div>
+        <div class="easyHelp"><span id="suggest" aria-live="polite"></span><button id="switchEdge"></button></div>
+      </div>
+    </section>
+    <div class="toolsbar" id="foldControls">
+      <div class="toolgroup">
+        <button class="tool active grab-tool" data-tool="grab" title="Grab an edge, corner or paper panel and drag to fold"><svg viewBox="0 0 24 24"><path d="M8 13V6a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v6a7 7 0 0 1-7 7h-1c-2.5 0-4.2-1.3-5.4-3.4L4 14a1.6 1.6 0 0 1 2.4-2z"/></svg><span>Grab</span></button><button class="tool" data-tool="crease" title="Draw a crease without folding"><svg viewBox="0 0 24 24"><path d="M3 20 20 3M5 17l2 2m3-7 2 2m3-7 2 2"/></svg><span>Crease</span></button>
+        <button class="tool" data-tool="corner" title="Tap a paper corner to create a diagonal crease"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 12l9-9M3 12l9 9h9V3h-9M3 12l9-9"/></svg><span>Corner</span></button><button class="tool" data-tool="fold" title="Draw fold line, then fold"><svg viewBox="0 0 24 24"><path d="M3 4h17v16H3zM3 20 20 4M12 4v8h8"/></svg><span>Line fold</span></button>
+        <button class="tool" data-tool="gift" title="Move the gift on the paper"><svg viewBox="0 0 24 24"><path d="m3 7 9-4 9 4v11l-9 4-9-4zM3 7l9 4 9-4M12 11v11M8 5l9 4"/></svg><span>Gift</span></button><button class="tool" data-tool="pan" title="Pan view (or drag the empty grid, Space + drag, or two fingers)"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8 6l4-4 4 4M8 18l4 4 4-4M6 8l-4 4 4 4m12-8 4 4-4 4"/></svg><span>Pan</span></button>
+        <button class="tool" data-tool="orbit" title="Orbit the paper in 3D"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-8-8M12 4h6v6M18 4l-7 7"/></svg><span>Orbit</span></button>
+      </div>
+      <div class="toolgroup history">
+        <button id="undoBtn" class="tool" title="Undo" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M3 11h12a5 5 0 0 1 5 5"/></svg><span>Undo</span></button>
+        <button id="redoBtn" class="tool" title="Redo" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="m15 5 6 6-6 6m6-6H9a5 5 0 0 0-5 5"/></svg><span>Redo</span></button>
+        <button id="resetPaper" class="tool" title="Unfold all"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8 8 0 1 1 1 8"/></svg><span>Reset</span></button>
+      </div>
+      <button id="guideLine" class="button outline"><svg viewBox="0 0 20 20"><path d="M2 10h16M10 2v16" stroke-dasharray="3 2"/></svg>Use guide</button>
+    </div>
+    <div class="view-actions" id="viewActions"><div class="zoom-tools"><button id="zoomOut" aria-label="Zoom out">−</button><button id="fitView">Fit</button><button id="zoomIn" aria-label="Zoom in">+</button></div><button id="spinViewLeft" title="Spin view left">View left</button><button id="spinViewRight" title="Spin view right">View right</button><button id="viewTop">Top</button><button id="view3d">3D view</button><span></span><button id="giftTurnLeft" title="Rotate gift 45 degrees counterclockwise">Gift −45°</button><button id="giftTurnRight" title="Rotate gift 45 degrees clockwise">Gift +45°</button><button id="giftCenter">Center gift</button></div><div class="grab-options" id="grabOptions"><label>Release <select id="grabFinish"><option value="flat">Lay flat (180°)</option><option value="lift">Lift / stand (90°)</option></select></label><label class="checkline"><input type="checkbox" id="snapEdges" checked> Snap to gift edges</label><button id="drillButton" class="small-link" title="Start a corner-to-corner target drill on a fresh sheet">Practice target</button><button id="clearTarget" class="small-link" hidden>Clear target</button></div><div class="edge-workbench" id="edgeWorkbench"><div class="edge-heading"><div><strong>Wrap around the box</strong><small>Choose an edge. Score it, lift the flap, then fold over the top.</small></div><button id="edgeLesson" class="small-link">See lesson</button></div><div class="edge-row"><div class="edge-map" aria-label="Box side to wrap"><button data-edge="far" title="Far edge">Far</button><button data-edge="left" title="Left edge">Left</button><span>BOX</span><button data-edge="right" title="Right edge">Right</button><button data-edge="near" class="active" title="Near edge">Near</button></div><div class="edge-actions"><label>Base edge <div><button id="scoreBase" class="button outline">Score</button><button id="liftSide" class="button primary">Lift 90°</button></div></label><label>Top edge <div><button id="scoreTop" class="button outline">Score</button><button id="foldOver" class="button primary">Fold over</button></div></label></div></div><div id="edgeInfo" class="edge-info" role="status"></div></div><div id="cornerOptions" class="grab-options" hidden><label>Corner depth <input id="cornerDepth" type="range" min="10" max="80" value="35" step="5"><output id="cornerDepthLabel">35%</output></label><span>Tap a gold corner to score a diagonal, then grab the triangular flap.</span></div><div class="geometry-options" id="geometryOptions"><label>Angle <input type="range" id="foldAngle" min="0" max="180" step="5" value="90"><output id="angleReadout">90°</output></label><label class="checkline"><input id="contactMode" type="checkbox" checked> Gift contact</label><label class="checkline"><input id="reverseFold" type="checkbox"> Reverse</label><label class="checkline"><input id="smartSnap" type="checkbox" checked> Smart crease snap</label><button id="tiltView" class="small-link">Tilt view</button></div>
+    <div class="fold-options" id="creaseOptions">
+      <div class="fold-status"><span class="status-dot"></span><div><strong id="foldStatus">Ready to grab</strong><small id="foldMessage">Drag a corner or edge to fold it.</small></div></div>
+      <label class="side-select">Fold side<select id="foldSide"><option value="1">Highlighted side</option><option value="-1">Opposite side</option></select></label>
+      <button id="applyCrease" class="button outline" disabled>Mark crease</button><button id="applyFold" class="button primary" disabled>Apply fold</button>
+    </div>
+    <div class="fold-options box-options" id="boxOptions" hidden>
+      <div class="fold-status"><span class="status-dot"></span><div><strong>3D wrap preview</strong><small>Drag to orbit. Advance the guide to see coverage. Schematic, not a cloth simulation.</small></div></div>
+      <button id="resetOrbit" class="button outline">Reset view</button><button id="showBoxFinished" class="button primary">Show finished</button>
+    </div>
+    <div class="canvas-footer"><span id="dimensionsLabel">Box 10 × 6 × 3 in</span><span id="sheetLabel">Paper 29 × 18 in</span><span id="giftPosition"></span><span id="foldCounter">0 folds · 0 creases</span></div>
+    <div class="practice-note"><strong>Navigation:</strong> Drag the empty grid, hold Space and drag, or use two fingers to pan/pinch. Smart snap aligns drawn creases to nearby edges and 45° directions. Gift contact and multi-corner gussets are approximate; paper thickness, crumpling and full self-collision are not modeled.</div>
+  </section>
+  <aside class="panel guide-panel" aria-label="Guide">
+    <div class="panel-title"><h2>Technique guide</h2><button class="small-link" id="browseTechniques">Browse all</button></div>
+    <label for="techniqueSelect">Technique</label>
+    <select id="techniqueSelect"></select>
+    <div id="guideContent"></div>
+    <button id="detailedLesson" class="button primary watch-fold">Interactive walkthrough</button><button id="watchFold" class="button outline watch-fold">Play suggested fold</button><div class="guide-nav"><button id="prevStep" class="button outline">Previous</button><button id="nextStep" class="button primary">Next step</button></div>
+    <div id="guideReference"></div><details id="allSteps" class="guide-details"><summary>View all instructions</summary><div id="stepList"></div></details>
+  </aside>
+</div>
+<section class="quick-section">
+  <div class="section-head"><div><h2>Try a different fold</h2><p>Switch techniques and practice a new finish.</p></div><button class="button outline" id="browseBottom">Explore all 20</button></div>
+  <div id="quickCards" class="quick-grid"></div>
+</section>
+</section>
+<section id="library-page" class="page" hidden>
+  <div class="catalog-head"><div><div class="eyebrow">LEARN SOMETHING NEW</div><h1>The technique library</h1><p>Twenty methods from the precision wrap to elaborate paper finishes.</p></div><div class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="librarySearch" placeholder="Search techniques..." aria-label="Search techniques"></div></div>
+  <div class="library-filters" id="libraryFilters"><button data-filter="All" class="active">All techniques</button><button data-filter="Box">Box wraps</button><button data-filter="Decorative">Decorative folds</button><button data-filter="Round">Round gifts</button><button data-filter="Irregular">Irregular & large</button><button data-filter="Completed">Completed</button></div>
+  <div id="libraryCards" class="library-grid"></div>
+</section>
+<section id="style-page" class="page" hidden>
+  <div class="catalog-head"><div><div class="eyebrow">MAKE IT YOURS</div><h1>Colors, ribbons & tools</h1><p>Build your own combination or apply one of the curated palettes to the workspace.</p></div><button class="button primary" id="returnStudio">Return to studio</button></div>
+  <div class="style-layout"><div class="panel style-design"><h2>Gift styling</h2><canvas id="styleCanvas" aria-label="Custom gift preview"></canvas><div class="style-form"><label>Paper color<input type="color" id="customPaper" value="#316454"></label><label>Ribbon color<input type="color" id="customRibbon" value="#d5ae72"></label><label>Ribbon style<select id="ribbonStyle"><option value="cross">Cross wrap</option><option value="offset">Offset ribbon</option><option value="cord">Narrow cord</option><option value="none">No ribbon</option></select></label><label>Ribbon width<input type="range" min=".1" max="3" step=".1" value=".75" id="ribbonWidth"><span id="ribbonWidthLabel">0.75 in</span></label></div><div id="ribbonEstimate" class="cut-info"></div></div><div><h2>Curated palettes</h2><div class="palette-grid" id="palettes"></div></div></div>
+  <div class="reference-grid"><div class="panel reference"><h2>Ribbon quick reference</h2><table><thead><tr><th>Type</th><th>Best for</th></tr></thead><tbody><tr><td>Double-faced satin</td><td>Classic bows and matte paper</td></tr><tr><td>Velvet</td><td>Rich dark greens and burgundy</td></tr><tr><td>Grosgrain</td><td>Structured folds</td></tr><tr><td>Metallic cord</td><td>Kimono, lattice, origami</td></tr><tr><td>Wired ribbon</td><td>Oversized gifts</td></tr></tbody></table></div><div class="panel reference"><h2>Brands to look for</h2><ul><li><strong>Paper:</strong> JAM Paper, Paper Source, Caspari, Rifle Paper Co.</li><li><strong>Ribbon:</strong> MIDORI, May Arts, Paper Mart, Offray</li><li><strong>Tools:</strong> scissors, double-sided tape, bone folder, ruler, cutting mat.</li></ul><h3>Ribbon estimator</h3><p>Cross-wrap = 2L + 2W + 4H + 18–24 inches for a bow. Adjust for shape and bow size.</p></div></div>
+  <div class="panel reference sizing-reference"><h2>Cutting & troubleshooting</h2><table><thead><tr><th>Situation</th><th>Action</th></tr></thead><tbody><tr><td>Box too tall or wide</td><td>Lay it on its largest permitted face; choose conventional wrapping or join panels.</td></tr><tr><td>Final corner is exposed</td><td>Dry-fit before cutting. Adjust orientation or enlarge sheet.</td></tr><tr><td>Bulky end flaps</td><td>Reduce end allowance, retaining sufficient overlap.</td></tr><tr><td>Paper tears</td><td>Reduce tension, use wider creases and more flexible paper.</td></tr><tr><td>Pleats pull apart</td><td>Allow 2 × depth per pleat; secure the reverse edges.</td></tr><tr><td>Visible seams</td><td>Turn raw edge under; place seam beneath gift or cover with decorative sash.</td></tr></tbody></table></div>
+</section>
+</main>
+<dialog id="detailDialog"><div class="modal-head"><h2 id="detailTitle">Technique details</h2><button class="close-modal" aria-label="Close">×</button></div><div id="detailBody"></div></dialog>
+<dialog id="helpDialog"><div class="modal-head"><h2>How to practice</h2><button class="close-modal" aria-label="Close">×</button></div><div class="modal-content"><ol><li>Choose a gift shape and change its dimensions. Paper sizing updates automatically or you can enter your own cut size.</li><li>Choose any of the 20 techniques; follow the numbered guide and the illustrated fold sequence.</li><li>In Grab mode, grab a gold corner or edge handle and drag it toward its destination. Release to lay it flat or lift it to 90°. With a marked crease, drag either side to rotate the panel along that hinge; release at the angle you want. Snap to gift edges helps line up the fold with the box. Smart crease snap straightens near-horizontal, vertical and diagonal marks. Hold Space while dragging, or use two fingers to pan and pinch-zoom without changing your tool. The Crease and Line fold tools let you draw precise lines. Choose Corner and tap a paper vertex to score a diagonal. The edge workbench scores a box base or top edge, lifts the flap by 90°, and folds its remaining paper onto the top. Orbit to work on raised panels.</li><li>Choose Gift and drag its footprint to position the box on the sheet. Use Gift ±45° to spin it; View left/right and Top/3D view change the camera without moving the gift.</li><li>Undo or redo any fold. Switch to 3D box to orbit the gift and see schematic coverage as you advance the guide.</li><li>In Free folding, experiment with unrestricted lines. Try different paper colors and patterns in Colors & tools.</li></ol><p><strong>Model limitations:</strong> The fold lab splits planar polygons and rotates panels about 3D hinges with spring-damped motion and sampled gift contact. It does not model paper thickness, paper-to-paper contact, tearing, or crumpling. The finished 3D reference is schematic. Dry-fit real paper before cutting.</p></div></dialog>
+<dialog id="schoolDialog" class="school-dialog"><div class="modal-head"><div><h2>Wrap school</h2><p class="school-subtitle">Follow the folds in order, replay them, and take them into practice.</p></div><button id="schoolClose" class="close-modal" aria-label="Close">×</button></div><div class="school-body"><div class="school-tabs" id="schoolTabs"><button data-lesson="box" class="active">Lift &amp; fold over</button><button data-lesson="end">Corners &amp; end tucks</button><button data-lesson="diagonal">Japanese diagonal</button><button data-lesson="pleat">Accordion pleats</button></div><div class="school-grid"><div class="school-canvas-col"><div class="school-screen"><canvas id="schoolCanvas" aria-label="Animated folding lesson"></canvas><div class="school-stage" id="schoolStage"></div></div><div class="school-playbar"><button id="schoolReplay" class="button outline">Replay</button><label for="schoolScrub" class="sr-only">Animation progress</label><input id="schoolScrub" type="range" min="0" max="100" value="100"><button id="schoolOrbit" class="button outline">Rotate view</button></div><div class="school-note" id="schoolNote"></div></div><div class="school-instruction"><div class="school-step-top"><span id="schoolStep"></span><span id="schoolProgress"></span></div><div class="school-step-track" id="schoolTrack"></div><h3 id="schoolTitle"></h3><p id="schoolAction"></p><div class="lesson-callout"><strong>Where to crease</strong><p id="schoolCrease"></p></div><div class="lesson-callout"><strong>Check your work</strong><p id="schoolCheck"></p></div><div class="lesson-error"><strong>Avoid</strong><p id="schoolAvoid"></p></div><div class="guide-nav school-nav"><button id="schoolPrev" class="button outline">Previous</button><button id="schoolNext" class="button primary">Next step</button></div><button id="schoolPractice" class="button outline watch-fold">Try this step in Fold lab</button></div></div><details class="school-outline"><summary>All lesson steps</summary><ol id="schoolOutline"></ol></details></div></dialog><div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
