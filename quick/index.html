@@ -1,21 +1,22 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Wrap Measure · Gift paper calculator</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Wrap Measure · Gift paper calculator</title><meta name="description" content="Enter your box size and roll width. Get the exact paper to cut, where to put the box, and a printable picture guide."><meta name="theme-color" content="#49263b"><link rel="icon" type="image/svg+xml" href="../studio/favicon.svg">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#faf8f2;color:#292327;font:15px/1.5 system-ui,sans-serif;--plum:#49263b;--red:#b44331;--line:#e0dbd3}header,main{width:min(1120px,92%);margin:auto}header,.row,.tabs,nav{display:flex;align-items:center;justify-content:space-between;gap:14px}header{padding:23px 0;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;font: bold 25px Georgia;letter-spacing:-1px;color:var(--plum)}a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none;border:0;font-weight:600;font-size:14px}button:hover,a:hover{color:var(--red)}nav{gap:26px;font-weight:550;font-size:14px}h1,h2,h3,p{margin:0}h1,h2{font:normal clamp(33px,4vw,53px)/1.08 Georgia;letter-spacing:-1.7px;color:var(--plum)}.intro{margin:35px 0 25px}.intro p{margin-top:10px;color:#6e6664}.tabs{background:#ece8e1;border-radius:10px;padding:4px;gap:2px}.tabs button{border-radius:7px;padding:7px 16px}.tabs [aria-pressed=true]{background:white;color:var(--plum);box-shadow:0 1px 4px #0001}.work{display:grid;grid-template-columns:1fr 1.09fr;background:white;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 8px 23px #49331f06}.form,.result{padding:clamp(21px,3vw,35px)}.result{background:var(--plum);color:#fff7ed;display:flex;flex-direction:column;justify-content:center;gap:13px}.eyebrow{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.7px;color:#fac3a2}.number{font:normal clamp(39px,4.8vw,64px)/1.08 Georgia;letter-spacing:-1.5px}.form h3{font-size:18px}.inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.two{grid-template-columns:1fr 1fr}label{font-size:13px;font-weight:600;display:block;min-width:0}.field{display:flex;align-items:center;gap:3px;border:1px solid #d8d1cc;border-radius:10px;padding:0 12px;margin-top:6px;background:#fffcf9}.field:focus-within{outline:2px solid #af614f}input{border:none;background:none;font-size:19px;width:100%;min-width:0;padding:12px 0;outline:none;font-weight:500}input[type=number]{appearance:textfield}input::-webkit-inner-spin-button{appearance:none}.unit{font-size:13px;color:#766966;font-weight:400}select{width:100%;padding:12px 9px;border:1px solid #d8d1cc;background:white;border-radius:10px;margin-top:6px;font-size:15px}#reset{font-size:13px;color:var(--red)}.result .row{flex-wrap:wrap}#art{width:100%;height:180px}#art svg{width:100%;height:100%}#rollout{font-weight:650;font-size:17px}#note{color:#ebd9df;font-size:14px}.rule{border-top:1px solid #ffffff30;padding-top:14px}details{font-size:14px}summary{cursor:pointer;font-weight:600}details p{margin-top:9px;color:#625954;white-space:pre-line}.guides{margin:42px 0 24px}h2{font-size:36px}.guides p{margin-top:10px;max-width:810px;color:#63595d}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:36px}article{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;break-inside:avoid}article svg{width:100%;display:block;background:#f2ede5}article h3{font-size:17px;padding:16px 18px 7px;display:flex;align-items:center;gap:10px}article p{padding:0 18px 20px;color:#62585c;font-size:14px}b.step{font-size:12px;color:white;border-radius:50%;background:var(--plum);min-width:24px;line-height:24px;text-align:center}.bottom{padding:22px 0 50px;border-top:1px solid var(--line);color:#695b61}.print{border:1px solid #cdc2bc;border-radius:20px;padding:8px 15px}#warn{font-size:14px;color:#ffe2ab}.small{color:#7c6a66;font-size:13px;margin:10px 0 0}#cutplan{margin-top:18px;background:#f2ece3;border-radius:12px;padding:17px 20px;white-space:pre-line}#cutplan:empty{display:none}
-@media(max-width:780px){.work{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.intro{margin:23px 0 18px}.intro p,nav a:first-child{display:none}.tabs button{padding:6px 10px}.form{padding:20px}.inputs{gap:8px;margin:13px 0}.field{padding:0 9px}#art{height:145px}.guides{margin-top:30px}.brand{font-size:21px}header{padding:16px 0}.intro h1{font-size:32px}.intro{gap:6px}h2{font-size:30px}.print{font-size:12px;white-space:nowrap}}
+@media(max-width:780px){.work{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.intro{margin:23px 0 18px}.intro p{display:none}nav{gap:16px}.tabs button{padding:6px 10px}.form{padding:20px}.inputs{gap:8px;margin:13px 0}.field{padding:0 9px}#art{height:145px}.guides{margin-top:30px}.brand{font-size:21px}header{padding:16px 0}.intro h1{font-size:32px}.intro{gap:6px}h2{font-size:30px}.print{font-size:12px;white-space:nowrap}}
 @media(max-width:530px){.cards{grid-template-columns:1fr}.intro h1{max-width:230px}.brand svg{width:30px}nav{font-size:13px}.result{gap:10px}.guides .row{align-items:flex-start}.number{font-size:39px}}
 @media print{header,button,.tabs,.form,.intro,.bottom{display:none!important}.work,.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}.result{grid-column:span 2;color:#222;background:white;padding:10px}#note,#warn,.eyebrow{color:#333}.number{font-size:30px}#art{display:none}.guides{margin:18px 0}article svg{height:120px}article p{font-size:12px}.cards{break-inside:auto}body{background:white}}
 #art{height:245px}#position{font-size:14px;color:#fbeada}#example{position:relative;margin-top:18px}#finished,article img{display:block;width:100%;height:auto}#finished{border-radius:13px;max-height:270px;object-fit:contain;background:#f5eee5}#example span{position:absolute;bottom:10px;left:10px;padding:6px 11px;background:#fffcf0ee;border-radius:16px;font-size:12px;font-weight:600}.number{font-size:clamp(35px,4.5vw,56px)}.result{gap:12px}article img{aspect-ratio:614/406}#art svg{display:block}
 @media(max-width:780px){.work{display:contents}.form{border-radius:17px 17px 0 0;background:white}.result{border-radius:0 0 17px 17px}#example{display:none}#art{height:auto}#art svg{height:auto;width:100%}#mobileExample{display:block!important;margin:24px auto 0;width:100%;border-radius:14px}}
 @media print{#art{display:block!important;height:180px;background:#49263b;print-color-adjust:exact}#position{color:black}article img{width:100%;max-height:170px;object-fit:contain}#mobileExample{display:none!important}}
+.practice{display:block;text-align:center;font-weight:650;padding:13px 16px;border-radius:11px;background:#fff7ed;color:var(--plum)}.practice:hover{background:#ffe6cf;color:var(--plum)}@media print{.practice{display:none}}a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #af614f;outline-offset:2px}
 </style></head><body>
-<header><a class="brand" href="#"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#49263b" stroke-width="1.8" stroke-linejoin="round"><path fill="#f1a682" d="M4 14h28v18H4z"/><path fill="#ffd9bc" d="M2 10h32v7H2z"/><path d="M16 10v22h4V10M18 10C-1 10 10-7 18 10c8-17 19 0 0 0Z"/></svg>Wrap Measure</a><nav><a href="#measure">Calculator</a><a href="#guide">Picture guide ↓</a></nav></header>
+<header><a class="brand" href="#measure"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="#49263b" stroke-width="1.8" stroke-linejoin="round"><path fill="#f1a682" d="M4 14h28v18H4z"/><path fill="#ffd9bc" d="M2 10h32v7H2z"/><path d="M16 10v22h4V10M18 10C-1 10 10-7 18 10c8-17 19 0 0 0Z"/></svg>Wrap Measure</a><nav><a href="../">All guides</a><a href="#guide">Picture guide ↓</a></nav></header>
 <main><div class="intro row" id="measure"><div><h1>How much paper?</h1><p>Measure the box, choose a wrap, and cut once.</p></div><div class="tabs"><button id="inch" aria-pressed="true">in</button><button id="cm" aria-pressed="false">cm</button></div></div>
 <section class="work"><div class="form"><div class="row"><h3>Box dimensions</h3><button id="reset">Reset example</button></div>
 <div class="inputs" id="dims"></div>
-<label>Wrapping method<select id="method"><option value="classic">Classic box wrap</option><option value="diamond">Japanese 45° diamond wrap</option><option value="kimono">Japanese kimono wrap</option><option value="pleat">Accordion pleats</option><option value="join">Oversized · two sheets</option></select></label>
+<label>Wrapping method<select id="method"><option value="classic">Classic box wrap</option><option value="diamond">Japanese 45° diamond wrap</option><option value="kimono">Japanese kimono wrap</option><option value="pleat">Accordion pleats</option><option value="join">Oversized · joined sheets</option></select></label>
 <div class="inputs two" id="opts"></div>
 <details><summary>How the cut is calculated</summary><p id="math"></p></details><p class="small" id="round"></p><div id="example"><img id="finished" alt=""><span>Finished example · AI illustration</span></div></div>
-<div class="result" aria-live="polite"><div class="eyebrow" id="caption">Cut one sheet</div><div class="number" id="size"></div><div class="eyebrow">Placement · overhead to scale</div><div id="art"></div><p id="position"></p><div class="rule"><div id="rollout"></div><p id="note"></p><p id="warn"></p></div></div></section>
+<div class="result" aria-live="polite"><div class="eyebrow" id="caption">Cut one sheet</div><div class="number" id="size"></div><div class="eyebrow">Placement · overhead to scale</div><div id="art"></div><p id="position"></p><div class="rule"><div id="rollout"></div><p id="note"></p><p id="warn"></p></div><a id="practice" class="practice" href="../studio/">Practice this wrap in 3D →</a></div></section>
 <img id="mobileExample" style="display:none" alt="Finished wrap example"><div id="cutplan"></div><section class="guides" id="guide"><div class="row"><h2 id="title"></h2><button class="print" onclick="print()">Print guide</button></div><p id="setup"></p></section><div class="cards" id="cards"></div>
 <div class="bottom"><strong>No tape measure?</strong> For a classic wrap, roll the box through four faces along the paper. Mark the starting edge and the finish, then add a little for the seam. At each open end, leave just over half the height of the box.</div></main>
 <script>
@@ -25,23 +26,28 @@ function field(id,label,value){return '<label>'+label+'<span class="field"><inpu
 $('dims').innerHTML=field('L','Length',10)+field('W','Width',6)+field('H','Height',3);
 $('opts').innerHTML=field('roll','Roll width',30)+field('extra','Seam overlap',1);
 function change(f){
- for(let input of document.querySelectorAll('input'))if(input.value!=='')input.value=+(+input.value*f/factor).toFixed(6);
+ for(let input of document.querySelectorAll('input'))if(input.value!=='')input.value=+(+input.value*f/factor).toFixed(2);
  factor=f;unit=f===1?'in':'cm';document.querySelectorAll('.unit').forEach(e=>e.textContent=unit);
  $('inch').setAttribute('aria-pressed',f===1);$('cm').setAttribute('aria-pressed',f!==1);render()
 }
 $('inch').onclick=()=>change(1);$('cm').onclick=()=>change(2.54);
 $('reset').onclick=()=>{[10,6,3,30,1].forEach((v,i)=>document.querySelectorAll('input')[i].value=+(v*factor).toFixed(3));$('method').value='classic';render()};
-const fmt=x=>+x.toFixed(3),len=x=>fmt(x)+' '+unit,ceil=x=>Math.ceil(x*(factor===1?4:2)-1e-8)/(factor===1?4:2);
+const EIGHTHS=['','⅛','¼','⅜','½','⅝','¾','⅞'];
+// Inches read like a tape measure when they land on an eighth.
+function fmt(x){const e=Math.round(x*8);if(factor!==1||Math.abs(x*8-e)>1e-6)return String(+x.toFixed(factor===1?3:2));const whole=Math.floor(e/8),part=EIGHTHS[e%8];return part?(whole||'')+part:String(whole)}
+const len=x=>fmt(x)+' '+unit,ceil=x=>Math.ceil(x*(factor===1?4:2)-1e-8)/(factor===1?4:2);
 function calculate(L,W,H,r,o,m){
  const l=Math.max(L,W),w=Math.min(L,W),pleat=m==='pleat'?3*factor:0;
  let options=(m==='classic'||m==='join'?[[l,w],[w,l]]:[[l,w]]).map(([a,b])=>{
  let A=ceil(a+H+o),B=ceil(2*(b+H)+o+pleat);
  if(m==='kimono'){A=ceil(2*(b+H)+b/2+2*o);B=ceil(a+2*H+2*a/3+o)}
- if(m==='diamond')A=B=ceil(Math.SQRT2*(a/2+b+H+o/2));
- let layouts=[[A,B],[B,A]].map(([cross,feed])=>({cross,feed,piece:ceil((cross+o)/2)}));
- let single=layouts.filter(t=>t.cross<=r).sort((x,y)=>x.feed-y.feed)[0],pair=layouts.filter(t=>t.piece<=r&&t.piece>o).sort((x,y)=>x.feed-y.feed)[0];
+ // Turned 45°, the sheet covers every face once its centre-to-tip distance reaches
+ // half the length + half the width + the height. The overlap is added to that.
+ if(m==='diamond')A=B=ceil(Math.SQRT2*((a+b)/2+H+o));
+ let layouts=[[A,B],[B,A]].map(([cross,feed])=>({cross,feed}));
+ let single=layouts.filter(t=>t.cross<=r).sort((x,y)=>x.feed-y.feed)[0],joins=layouts.flatMap(t=>[2,3,4,5,6].map(n=>({...t,n,piece:ceil((t.cross+(n-1)*o)/n)}))).filter(t=>t.piece<=r&&t.piece>o),pair=joins.sort((x,y)=>x.n*x.feed-y.n*y.feed||x.n-y.n)[0];
  let cut=m==='join'?pair:single;
- return {a,b,A,B,cut,pair,cost:cut?cut.feed:Infinity}
+ return {a,b,A,B,cut,pair,single,cost:cut?cut.feed*(cut.n||1):pair?1e7+pair.feed*pair.n:Infinity}
  });
  return options.sort((x,y)=>x.cost-y.cost||x.A*x.B-y.A*y.B)[0]
 }
@@ -53,20 +59,22 @@ function render(){
  $('round').textContent='Cuts round up to the next '+(factor===1?'¼ inch.':'0.5 cm.');
  place(m,valid?calculate(L,W,H,r,o,m):null,H,o);$('mobileExample').src=$('finished').src;
  if(!valid){$('size').textContent='Enter measurements';$('rollout').textContent='Use positive values for all five fields.';$('math').textContent=$('note').textContent='';guide(m,null);return}
- const plan=calculate(L,W,H,r,o,m),{a,b,A,B,cut,pair}=plan,d=m==='diamond',join=m==='join',pleat=m==='pleat';
- $('caption').textContent=join?'Finished sheet after joining':d?'Cut one square · starting estimate':m==='kimono'?'Kimono sheet · starting estimate':'Cut one sheet';
+ const plan=calculate(L,W,H,r,o,m),{a,b,A,B,cut,pair,single}=plan,d=m==='diamond',join=m==='join',pleat=m==='pleat';
+ $('caption').textContent=join?'Finished sheet after joining':d?'Cut one square':m==='kimono'?'Kimono sheet · starting estimate':'Cut one sheet';
  $('size').textContent=fmt(A)+' × '+len(B);
- $('rollout').textContent=cut?'Unroll '+len(cut.feed*(join?2:1))+' of paper':join?'Two equal panels won’t fit this roll':'Sheet wider than your roll';
- $('note').textContent=cut?(join?'Cut two panels, each '+len(cut.piece)+' across × '+len(cut.feed)+' along the roll.':'Measure '+len(cut.cross)+' across the '+len(r)+' roll and '+len(cut.feed)+' down it.'):join?'Use a wider roll or join more than two sheets.':pair?'Join two panels as shown below, or use a wider roll.':'Use a roll at least '+len(Math.min(A,B))+' wide.';
- if((join&&cut)||(!cut&&pair))$('cutplan').textContent='Two-sheet cut • '+fmt(pair.piece)+' × '+len(pair.feed)+' each. Unroll '+len(2*pair.feed)+' total.\nOverlap the two '+len(pair.feed)+' edges by '+len(o)+', tape the full seam on the back, then trim to '+fmt(A)+' × '+len(B)+'.';
- $('math').textContent=d?'For a centered diamond, allow half the long side + the short side + height + half the overlap from the center to a paper tip. Multiply that distance by √2 to get the square’s side. This is a generous starting cut.':'Along the open ends = '+fmt(a)+' + '+fmt(H)+' + '+len(o)+' = '+len(A)+' rounded.\nAround the box = 2 × ('+fmt(b)+' + '+fmt(H)+') + '+len(o)+(pleat?' + '+len(3*factor)+' for pleats':'')+' = '+len(B)+' rounded.\nFor classic and two-sheet wraps, the calculator checks both box orientations and favors the shortest length pulled off the roll.'+(join?' The panel join uses an additional overlap.':'');
+ $('rollout').textContent=cut?'Unroll '+len(cut.feed*(join?cut.n:1))+' of paper':join?'This roll is too narrow to join':'Sheet wider than your roll';
+ $('note').textContent=cut?(join?'Cut '+cut.n+' panels, each '+len(cut.piece)+' across × '+len(cut.feed)+' along the roll.':'Measure '+len(cut.cross)+' across the '+len(r)+' roll and '+len(cut.feed)+' down it.'):join?'Use a wider roll or a smaller overlap.':pair?'Join '+pair.n+' panels as shown below, or use a wider roll.':'Use a roll at least '+len(Math.min(A,B))+' wide.';
+ if((join&&cut)||(!cut&&pair))$('cutplan').textContent=pair.n+'-sheet cut • '+fmt(pair.piece)+' × '+len(pair.feed)+' each. Unroll '+len(pair.n*pair.feed)+' total.\nOverlap the '+len(pair.feed)+' edges by '+len(o)+', tape the full seam on the back, then trim to '+fmt(A)+' × '+len(B)+'.';
+ $('math').textContent=d?'From the center to each paper tip: half of '+fmt(a)+' + half of '+fmt(b)+' + '+fmt(H)+' + '+len(o)+' overlap. Multiply by √2 for the side of the square = '+len(A)+' rounded. Any smaller than that, minus the overlap, and a corner shows.':'Along the open ends = '+fmt(a)+' + '+fmt(H)+' + '+len(o)+' = '+len(A)+' rounded.\nAround the box = 2 × ('+fmt(b)+' + '+fmt(H)+') + '+len(o)+(pleat?' + '+len(3*factor)+' for pleats':'')+' = '+len(B)+' rounded.\nFor classic and joined wraps, both box orientations are checked and the one that uses the least paper wins.'+(join?' The panel join uses an additional overlap.':'');
  if(m==='kimono'){
  $('math').textContent='Cut width = twice (short side + height) + half a short side for the crossed layers + two seam allowances. Cut length = long side + two heights + two-thirds of the long side + one overlap. This generous estimate allows for a collar and a base flap.';
  $('warn').textContent='Test the collar and the lower overlap before trimming. Deep lapels need extra paper.'
  }
  if(!d&&H>b)$('warn').textContent='Tall box? Lay it on its side and swap the height with the smaller base measurement to reduce end bulk.';
  if(!d&&o>H)$('warn').textContent='The end flaps are long. Trim excess after checking coverage.';
- if(d)$('warn').textContent='Test all four points before trimming or taping.';
+ if(d)$('warn').textContent=a>2.2*b?'Long, narrow box: a classic wrap uses less paper and folds flatter.':'Center the box carefully. An off-center box leaves a corner bare.';
+ if(join&&single)$('warn').textContent='You do not need a join. This box fits on one sheet: pick Classic box wrap.';
+ $('practice').href='../studio/?'+new URLSearchParams({l:a,w:b,h:H,unit,tech:{classic:0,diamond:2,kimono:3,pleat:4,join:17}[m]});
  guide(m,plan)
 }
 const stroke='#503747',rose='#dd785f',blush='#f7b79c',light='#ffdbbf',mint='#89ac9d',deep='#507f74',cream='#fff7e4';
@@ -132,5 +140,14 @@ function guide(m,p){
  return '<article><img src="'+src+'.webp" alt="'+title+'"><h3><b class="step">'+(i+1)+'</b>'+title+'</h3><p>'+body+'</p></article>'
  }).join('')
 }
-document.addEventListener('input',render);$('method').onchange=render;render()
+const FIELDS=['L','W','H','roll','extra'],SAVE='wrap-measure';
+function save(){try{localStorage.setItem(SAVE,JSON.stringify({unit,method:$('method').value,v:FIELDS.map(k=>$(k).value)}))}catch{}}
+(function restore(){
+ const q=new URLSearchParams(location.search),linked=['l','w','h'].every(k=>+q.get(k)>0);let was=null;try{was=JSON.parse(localStorage.getItem(SAVE))}catch{}
+ const v=was?.v||[],start=linked?{unit:q.get('unit'),method:q.get('method'),v:[q.get('l'),q.get('w'),q.get('h'),q.get('roll'),q.get('extra')]}:{unit:was?.unit,method:was?.method,v};
+ if(start.unit==='cm')change(2.54);
+ FIELDS.forEach((k,i)=>{if(+start.v[i]>0)$(k).value=+start.v[i]});
+ if([...$('method').options].some(o=>o.value===start.method))$('method').value=start.method
+})();
+document.addEventListener('input',()=>{render();save()});$('method').onchange=()=>{render();save()};for(const id of ['inch','cm','reset'])$(id).addEventListener('click',save);render()
 </script></body></html>
