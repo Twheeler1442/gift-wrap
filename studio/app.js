@@ -233,7 +233,7 @@ function drawPreview(c,mini=false,finished=false){
   if(state.tech===7){let n=5;for(let i=0;i<n;i++){let d=i/n;path(ctx,[proj([-x,-y+2*y*d,z]),proj([x,-y+2*y*d,z])],false);ctx.stroke();path(ctx,[proj([-x+2*x*d,-y,z]),proj([-x+2*x*d,y,z])],false);ctx.stroke()}}
   if(state.tech===8){path(ctx,[proj([-x,y,z]),proj([x,-y,z])],false);ctx.lineWidth=mini?3:6;ctx.stroke()}
  }
- if(!mini&&c===boxCanvas){text(ctx,typeNames[state.shape].toUpperCase()+'  •  '+fmt(t.L)+' × '+fmt(t.W)+' × '+fmt(t.H)+' '+state.unit,w/2,31,{size:12,bold:true});if(state.mode!=='guided')text(ctx,progress>=1?'Finished wrap reference':'Schematic stage '+Math.min(state.step+1,selected().steps.length)+' / '+selected().steps.length,w/2,h-30,{size:12,bold:true})}
+ if(!mini&&c===boxCanvas&&state.mode!=='guided'){text(ctx,typeNames[state.shape].toUpperCase()+'  •  '+fmt(t.L)+' × '+fmt(t.W)+' × '+fmt(t.H)+' '+state.unit,w/2,31,{size:12,bold:true});text(ctx,progress>=1?'Finished wrap reference':'Schematic stage '+Math.min(state.step+1,selected().steps.length)+' / '+selected().steps.length,w/2,h-30,{size:12,bold:true})}
 }
 function drawAll(){if(state.page==='studio'){if(state.view==='paper'){if(diagram()){coach.redraw();return}drawFold();drawPreview(miniCanvas,true,true)}else drawPreview(boxCanvas)}else if(state.page==='style')drawPreview(styleCanvas,false,true)}
 // A screen-space drag is projected onto the visible panel's plane, producing a true 3D crease hinge.
